@@ -1,6 +1,8 @@
 import { ID, getSettings, getState, saveState, getFavs, saveFavs, buildPayload, pick } from './shared.js';
 
 const ICON = 'icons/icon-128.png';
+// Firefox has no buttons on notifications; there, clicking the notification itself answers it.
+const FIREFOX = navigator.userAgent.includes('Firefox/');
 
 async function scheduleAll() {
   const s = await getSettings();
@@ -68,7 +70,7 @@ async function deliver(settings) {
   chrome.notifications.create('n:' + ID + ':' + Date.now(), {
     type: 'basic', iconUrl: ICON, title: s.lang === 'fa' ? 'پیام' : 'Payam',
     message: payload.item.who ? lines + '\n— ' + payload.item.who : lines,
-    buttons: [{ title: payload.labels.next }]
+    ...(FIREFOX ? {} : { buttons: [{ title: payload.labels.next }] })
   });
 }
 
@@ -104,7 +106,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   return true;
 });
 
-chrome.notifications.onButtonClicked.addListener(async (nid) => {
+chrome.notifications.onButtonClicked?.addListener(async (nid) => {
+  chrome.notifications.clear(nid);
+  await deliver();
+});
+
+if (FIREFOX) chrome.notifications.onClicked.addListener(async (nid) => {
   chrome.notifications.clear(nid);
   await deliver();
 });
