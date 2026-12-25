@@ -39,6 +39,8 @@ function render() {
   const general = h('section', { class: 'section' },
     h('h2', {}, t(lang, 'general')),
     field(t(lang, 'language'), langSelect, 'lang'),
+    field(t(lang, 'enabled'), h('input', { id: 'enabled', type: 'checkbox', checked: settings.enabled,
+      onchange: (e) => { settings.enabled = e.target.checked; save(); } }), 'enabled'),
     field(t(lang, 'every'), h('input', { id: 'every', type: 'number', min: 30, max: 720, value: settings.interval, style: 'width:90px',
       onchange: (e) => { settings.interval = clampInt(e.target.value, 30, 720, settings.interval); e.target.value = settings.interval; save(); } }), 'every'),
     field(t(lang, 'seconds'), h('input', { id: 'seconds', type: 'number', min: 10, max: 90, value: settings.seconds, style: 'width:90px',
@@ -76,7 +78,7 @@ function render() {
           h('button', { type: 'button', onclick: async () => { favs = favs.filter((x) => x !== i.id); await saveFavs(favs); render(); } }, t(lang, 'remove'))))
       : h('p', { class: 'sub' }, t(lang, 'favs_empty')));
 
-  app.replaceChildren(h('h1', {}, t(lang, 'opt_title')), general, cats, mine, favSection,
+  app.replaceChildren(h('div', { class: 'opt-head' }, h('img', { src: 'cup.svg', alt: '' }), h('h1', {}, t(lang, 'opt_title'))), general, cats, mine, favSection,
     h('p', { class: 'privacy' }, t(lang, 'sources')), h('p', { class: 'privacy' }, t(lang, 'privacy')));
 }
 

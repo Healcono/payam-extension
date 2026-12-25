@@ -29,6 +29,7 @@ export const STRINGS = {
     opt_title: 'تنظیمات پیام',
     general: 'عمومی',
     language: 'زبان رابط',
+    enabled: 'پیام خودکار روشن باشد',
     every: 'هر چند دقیقه یک پیام',
     seconds: 'مدت نمایش (ثانیه)',
     work_hours: 'ساعت نمایش',
@@ -72,6 +73,7 @@ export const STRINGS = {
     opt_title: 'Payam settings',
     general: 'General',
     language: 'Interface language',
+    enabled: 'Show messages automatically',
     every: 'A message every (minutes)',
     seconds: 'Display time (seconds)',
     work_hours: 'Showing hours',
@@ -94,13 +96,9 @@ export const STRINGS = {
   }
 };
 
+// The café speaks Persian; English is one click away in the settings.
 export function defaultLang() {
-  try {
-    const l = (chrome.i18n.getUILanguage() || navigator.language || 'en').toLowerCase();
-    return l.startsWith('fa') ? 'fa' : 'en';
-  } catch (e) {
-    return 'en';
-  }
+  return 'fa';
 }
 
 export function defaultSettings() {

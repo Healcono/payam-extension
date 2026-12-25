@@ -3,26 +3,31 @@
   if (window.__payamLoaded) return;
   window.__payamLoaded = true;
 
+  // The extension's own copy of Vazirmatn, under a private name so the page's fonts are untouched.
+  try {
+    const face = new FontFace('HC Vazirmatn', `url("${chrome.runtime.getURL('fonts/vazirmatn.woff2')}")`, { weight: '100 900' });
+    face.load().then((f) => document.fonts.add(f)).catch(() => {});
+  } catch (e) { /* the system font is used instead */ }
+
   const CSS = `
     :host { all: initial; }
     .wrap { position: fixed; bottom: 20px; width: min(380px, calc(100vw - 40px)); z-index: 2147483647;
-      font-family: 'Vazirmatn', Tahoma, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    .card { --bg:#FBF6EC; --bd:#E6DAC3; --tx:#3A2E22; --sub:#7A6A55; --ac:#5F8A6B; --abg:#E4EEE3; --track:#E6DAC3;
+      font-family: 'HC Vazirmatn', Vazirmatn, Tahoma, sans-serif; }
+    .card { --bg:#ffffff; --bd:#d9dbd6; --tx:#30342f; --sub:#666b66; --ac:#4b5c4f; --abg:#e3e7e1; --track:#e3e7e1;
       box-sizing: border-box; padding: 20px 20px 0; background: var(--bg); border: 1px solid var(--bd);
-      border-radius: 18px; overflow: hidden; color: var(--tx); box-shadow: 0 10px 30px rgba(58,46,34,.18);
+      border-radius: 18px; overflow: hidden; color: var(--tx); box-shadow: 0 10px 30px rgba(48,52,47,.2);
       opacity: 0; transform: translateY(12px); transition: opacity .7s ease, transform .8s ease; }
     @media (prefers-color-scheme: dark) {
-      .card { --bg:#221E19; --bd:#40382D; --tx:#F2E8D8; --sub:#B3A58E; --ac:#9CC7A6; --abg:#2D3A30; --track:#40382D;
+      .card { --bg:#2a2e2a; --bd:#3e443e; --tx:#ecefea; --sub:#a9b0a8; --ac:#b9ccbb; --abg:#353b35; --track:#3e443e;
         box-shadow: 0 10px 30px rgba(0,0,0,.5); }
     }
     .card.in { opacity: 1; transform: none; }
     .card.out { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
     @media (prefers-reduced-motion: reduce) { .card { transform: none; transition: opacity .3s ease; } }
     .text { margin: 0; font-size: 19px; line-height: 2; font-weight: 500; white-space: pre-line; text-align: center; }
-    .text.ar { font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', 'Noto Naskh Arabic', 'Vazirmatn', serif; font-size: 24px; line-height: 2.1; }
-    .text.en { font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.7; font-style: italic; }
+    .text.ar { font-size: 24px; line-height: 2.1; }
+    .text.en { font-size: 18px; line-height: 1.7; }
     .tr { margin: 10px 0 0; font-size: 14px; line-height: 1.8; color: var(--sub); text-align: center; }
-    .tr.en { font-family: Georgia, serif; }
     .src { margin: 12px 0 0; font-size: 12px; color: var(--sub); text-align: center; }
     .src a { color: inherit; }
     .btns { display: flex; align-items: center; gap: 8px; margin: 16px 0 16px; }
@@ -30,7 +35,7 @@
     button:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
     .next { flex: 1; border: 0; background: var(--abg); color: var(--ac); font-weight: 700; }
     .ghost { width: 44px; border: 1px solid var(--bd); background: transparent; color: var(--sub); font-size: 18px; line-height: 1; padding: 0; }
-    .ghost.on { color: #C4505F; border-color: #C4505F; }
+    .ghost.on { color: #a65b4e; border-color: #a65b4e; }
     .track { margin: 0 -20px; height: 3px; background: var(--track); }
     .fill { height: 3px; background: var(--ac); width: 100%; }
     @keyframes drain { from { width: 100%; } to { width: 0; } }

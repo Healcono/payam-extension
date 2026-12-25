@@ -19,7 +19,9 @@ const minutesOf = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return
 function inWorkHours(s, now) {
   if (!s.days.includes(now.getDay())) return false;
   const cur = now.getHours() * 60 + now.getMinutes();
-  return cur >= minutesOf(s.workStart) && cur <= minutesOf(s.workEnd);
+  const from = minutesOf(s.workStart), to = minutesOf(s.workEnd);
+  // An end before the start means a night shift that runs past midnight.
+  return from <= to ? cur >= from && cur <= to : cur >= from || cur <= to;
 }
 
 async function maybeShow() {
@@ -64,7 +66,7 @@ async function deliver(settings) {
   } catch (e) { /* fall through to a system notification */ }
   const lines = payload.item.text.split('\n').join(' / ');
   chrome.notifications.create('n:' + ID + ':' + Date.now(), {
-    type: 'basic', iconUrl: ICON, title: 'Payam',
+    type: 'basic', iconUrl: ICON, title: s.lang === 'fa' ? 'پیام' : 'Payam',
     message: payload.item.who ? lines + '\n— ' + payload.item.who : lines,
     buttons: [{ title: payload.labels.next }]
   });
@@ -108,7 +110,10 @@ chrome.notifications.onButtonClicked.addListener(async (nid) => {
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && changes.settings) scheduleAll();
+  if (area !== 'local' || !changes.settings) return;
+  // Restart the timer only when the timing itself changed, not for language, sound and so on.
+  const timing = (s) => s ? s.enabled + '/' + s.interval : '';
+  if (timing(changes.settings.oldValue) !== timing(changes.settings.newValue)) scheduleAll();
 });
 chrome.runtime.onInstalled.addListener(async (details) => {
   await scheduleAll();

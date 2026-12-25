@@ -1,15 +1,5 @@
-:root {
-  --bg: #FBF6EC; --card: #FFFDF8; --bd: #E6DAC3; --tx: #3A2E22; --sub: #7A6A55;
-  --accent: #5F8A6B; --accent-tx: #3F6B4D; --pbg: #E4EEE3; --ptx: #2F5A3D; --sbd: #CBBFA6;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1A1713; --card: #221E19; --bd: #40382D; --tx: #F2E8D8; --sub: #B3A58E;
-    --accent: #9CC7A6; --accent-tx: #9CC7A6; --pbg: #2D3A30; --ptx: #C9E6D0; --sbd: #5A5040;
-  }
-}
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--tx); font-family: 'Vazirmatn', Tahoma, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 15px; line-height: 1.7; }
+body { margin: 0; background: var(--bg); color: var(--tx); font-family: Vazirmatn, Tahoma, sans-serif; font-size: 15px; line-height: 1.7; }
 button, input, select { font-family: inherit; font-size: 14px; color: var(--tx); }
 button { cursor: pointer; min-height: 40px; border-radius: 12px; border: 1px solid var(--sbd); background: transparent; color: var(--accent-tx); padding: 0 14px; }
 button.primary { border: 0; background: var(--pbg); color: var(--ptx); font-weight: 700; }
@@ -18,10 +8,10 @@ input[type=number], input[type=time], input[type=text], select { min-height: 40p
 .sub { color: var(--sub); font-size: 13px; }
 
 /* toolbar popup */
-body.popup { width: 320px; padding: 16px; }
+body.popup { width: 340px; padding: 14px 16px; }
 .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.brand img { width: 36px; height: 36px; }
-.brand b { font-size: 17px; font-weight: 700; display: block; line-height: 1.2; }
+.brand img { width: 76px; height: 76px; }
+.brand b { color: var(--accent-tx); font-size: 19px; font-weight: 700; display: block; line-height: 1.2; }
 .card { background: var(--card); border: 1px solid var(--bd); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
 .stack { display: flex; flex-direction: column; gap: 8px; }
 
@@ -42,17 +32,17 @@ body.options h1 { font-size: 24px; margin: 0 0 20px; }
 .toast.show { opacity: 1; }
 .privacy { font-size: 13px; color: var(--sub); }
 
-.quote { text-align: center; white-space: pre-line; font-size: 18px; line-height: 2; margin: 0; }
-.quote.ar { font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', 'Noto Naskh Arabic', serif; font-size: 22px; }
-.quote.en { font-family: Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.7; }
+.quote { text-align: center; white-space: pre-line; font-size: 16.5px; line-height: 1.95; margin: 0; }
+.quote.ar {  font-size: 22px; }
+.quote.en {  font-size: 17px; line-height: 1.7; }
 .tr { text-align: center; color: var(--sub); font-size: 13px; line-height: 1.8; margin: 8px 0 0; }
 .src { text-align: center; color: var(--sub); font-size: 12px; margin: 10px 0 0; }
 .row { display: flex; gap: 8px; margin-top: 12px; }
 .row button { flex: 1; }
 .row .heart { flex: none; width: 44px; padding: 0; font-size: 18px; }
-.row .heart.on { color: #C4505F; border-color: #C4505F; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.chip { min-height: 32px; padding: 0 12px; border-radius: 16px; font-size: 13px; }
+.row .heart.on { color: var(--bad); border-color: var(--bad); }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.chip { min-height: 30px; padding: 0 9px; border-radius: 16px; font-size: 13px; }
 .chip.on { background: var(--pbg); color: var(--ptx); border-color: transparent; font-weight: 700; }
 textarea { width: 100%; min-height: 110px; border-radius: 10px; border: 1px solid var(--sbd); background: var(--card); color: var(--tx); padding: 10px; font-family: inherit; font-size: 14px; line-height: 1.7; }
 .check { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
@@ -61,3 +51,10 @@ textarea { width: 100%; min-height: 110px; border-radius: 10px; border: 1px soli
 .favrow:first-of-type { border-top: 0; }
 .favrow .t { flex: 1; white-space: pre-line; }
 .favrow .w { color: var(--sub); font-size: 12px; }
+
+/* pause buttons share one row */
+.pauses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pauses button { padding: 4px; font-size: 12.5px; line-height: 1.5; }
+.opt-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.opt-head img { width: 92px; height: 92px; }
+body.options .opt-head h1 { margin: 0; color: var(--accent-tx); }

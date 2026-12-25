@@ -46,13 +46,13 @@ async function render() {
   const pause = (u) => chrome.runtime.sendMessage({ type: 'pause', until: u }).then(render);
 
   app.replaceChildren(
-    h('div', { class: 'brand' }, h('img', { src: 'icons/icon-48.png', alt: '' }),
+    h('div', { class: 'brand' }, h('img', { src: 'cup.svg', alt: '' }),
       h('div', {}, h('b', {}, lang === 'fa' ? 'پیام' : 'Payam'), h('span', { class: 'sub' }, t(lang, 'tagline')))),
     chips, card,
     paused
       ? h('div', { class: 'stack' }, h('p', { class: 'sub' }, t(lang, 'paused_until', { time })),
           h('button', { type: 'button', onclick: () => pause(0) }, t(lang, 'resume')))
-      : h('div', { class: 'stack' },
+      : h('div', { class: 'pauses' },
           h('button', { type: 'button', onclick: () => pause(until(30 * 60000)) }, t(lang, 'pause_30')),
           h('button', { type: 'button', onclick: () => pause(until(60 * 60000)) }, t(lang, 'pause_60')),
           h('button', { type: 'button', onclick: () => pause(tomorrow()) }, t(lang, 'pause_tomorrow'))),
